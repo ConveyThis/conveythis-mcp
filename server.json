@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.conveythis/mcp",
+  "title": "ConveyThis",
+  "description": "Website translation data for AI agents: projects, progress, glossary, rules, opt-in edits.",
+  "version": "1.0.1",
+  "websiteUrl": "https://www.conveythis.com/mcp/connect",
+  "repository": {
+    "url": "https://github.com/ConveyThis/conveythis-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.conveythis.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://www.conveythis.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.conveythis.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your ConveyThis MCP key (ct_mcp_...), created under MCP / AI Agents in the dashboard. Keys are read-only unless you grant write scopes.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

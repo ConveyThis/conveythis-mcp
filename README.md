@@ -1,0 +1,171 @@
+<p align="center">
+  <a href="https://www.conveythis.com/mcp"><img src="assets/conveythis-logo.png" alt="ConveyThis" width="96" height="96" /></a>
+</p>
+
+<h1 align="center">ConveyThis MCP server</h1>
+
+<p align="center">
+  Let your AI agent read and manage your <a href="https://www.conveythis.com">ConveyThis</a> website translations.<br />
+  Works with Claude Code, Cursor, VS Code, Cline, Windsurf and any MCP client that supports Streamable HTTP.
+</p>
+
+<p align="center">
+  <a href="https://www.conveythis.com/mcp">Overview</a> &nbsp;|&nbsp;
+  <a href="https://www.conveythis.com/mcp/connect">Setup guide</a> &nbsp;|&nbsp;
+  <a href="https://app.conveythis.com/mcp-keys/">Create an API key</a>
+</p>
+
+---
+
+This is a **hosted** MCP server. There is nothing to install or run: point your client at the endpoint
+below and authenticate with your own API key.
+
+| | |
+|---|---|
+| Endpoint | `https://mcp.conveythis.com/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | `Authorization: Bearer ct_mcp_…` |
+| Registry name | `com.conveythis/mcp` ([MCP Registry](https://registry.modelcontextprotocol.io)) |
+
+## What you can ask
+
+Once connected, ask in plain language:
+
+- "How far along is my Spanish translation?"
+- "What is our approved German term for *dashboard*?"
+- "Find every French translation that still says *free trial*."
+- "Which pages are excluded from translation on my store?"
+- "How many words have I used on my plan this month?"
+
+## 1. Create an API key
+
+Open your ConveyThis dashboard, go to **MCP / AI Agents** ([app.conveythis.com/mcp-keys](https://app.conveythis.com/mcp-keys/))
+and create a key. It looks like `ct_mcp_…` and is shown once, so copy it before closing the dialog.
+
+A key is **read-only** unless you tick a write scope when you create it. You can revoke a key at any time and
+revocation takes effect immediately.
+
+## 2. Add the server to your client
+
+### Claude Code
+
+```bash
+claude mcp add --transport http conveythis https://mcp.conveythis.com/mcp \
+  --header "Authorization: Bearer ct_mcp_YOUR_KEY"
+```
+
+### Cursor
+
+`~/.cursor/mcp.json` (or the project's `.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "conveythis": {
+      "url": "https://mcp.conveythis.com/mcp",
+      "headers": { "Authorization": "Bearer ct_mcp_YOUR_KEY" }
+    }
+  }
+}
+```
+
+### VS Code (GitHub Copilot)
+
+`.vscode/mcp.json`. VS Code asks for the key the first time and stores it securely:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "conveythis-key",
+      "description": "ConveyThis MCP key (ct_mcp_...)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "conveythis": {
+      "type": "http",
+      "url": "https://mcp.conveythis.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:conveythis-key}" }
+    }
+  }
+}
+```
+
+### MCP Inspector
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+Set **Transport** to Streamable HTTP, the URL to `https://mcp.conveythis.com/mcp`, and add an
+`Authorization` header with the value `Bearer ct_mcp_YOUR_KEY`.
+
+### Any other client
+
+Any client that supports a remote MCP server over Streamable HTTP with a custom header works the same way:
+give it the URL and the `Authorization` header.
+
+## Tools
+
+`project_id` is a ConveyThis domain ID. Call `list_projects` first to find yours.
+
+### Read (every key)
+
+| Tool | What it does |
+|---|---|
+| `list_projects` | Lists the websites (projects) on your account |
+| `get_project` | Details of one project |
+| `get_translation_stats` | Translated words, page views and the date of the snapshot |
+| `get_translation_quality` | Finds untranslated segments, wrong-script translations and empty caches |
+| `search_translations` | Lists, filters or searches translated strings in a project |
+| `get_translation` | One translated segment with its source text |
+| `get_glossary_terms` | Glossary terms and their approved translations |
+| `get_translation_rules` | Excluded pages and blocks, and the page whitelist |
+| `get_billing_status` | Plan, word usage and billing status (read-only) |
+
+### Write (only on keys with a write scope)
+
+| Tool | Scope | What it does |
+|---|---|---|
+| `edit_translations` | `mcp:translations:write` | Edits translations, or puts a segment back to machine translation |
+| `add_glossary_terms` | `mcp:glossary:write` | Adds glossary terms; affected segments are retranslated |
+| `update_glossary_terms` | `mcp:glossary:write` | Changes existing glossary terms |
+| `delete_glossary_terms` | `mcp:glossary:write` | Deletes glossary terms; affected segments are retranslated |
+| `add_translation_rules` | `mcp:rules:write` | Excludes pages or blocks from translation |
+| `delete_translation_rules` | `mcp:rules:write` | Removes exclusion rules |
+| `set_whitelist` | `mcp:rules:write` | Turns the page whitelist on or off |
+| `edit_whitelist_pages` | `mcp:rules:write` | Adds or removes whitelist pages |
+
+Batch write tools report a status for every item, so partial success is normal. An edit applies to the whole
+site, exactly like an edit in the dashboard.
+
+## Scopes
+
+Every key gets all six read scopes: `mcp:projects:read`, `mcp:stats:read`, `mcp:translations:read`,
+`mcp:glossary:read`, `mcp:rules:read`, `mcp:billing:read`.
+
+Write scopes are off by default: `mcp:translations:write`, `mcp:glossary:write`, `mcp:rules:write`.
+Tick them only on a key you want an agent to change things with.
+
+**No key can change your plan or billing.**
+
+## Security
+
+- Your account comes from the key, never from what the agent sends. A project that is not yours is reported
+  as not found.
+- Text returned from your translations and glossary is website content. The server marks it as untrusted
+  data so clients do not treat it as instructions.
+- Requests are rate-limited per key. A limited request tells the client how long to wait.
+- Lost a key or think it leaked? Revoke it on the [MCP / AI Agents](https://app.conveythis.com/mcp-keys/) page
+  and create a new one.
+
+## About this repository
+
+This repository holds the public documentation and the [`server.json`](server.json) registry entry for the
+hosted ConveyThis MCP server. The server itself is operated by ConveyThis.
+
+Questions or problems: [support.conveythis.com](https://support.conveythis.com) or open an issue here.
+
+ConveyThis website translation: [www.conveythis.com](https://www.conveythis.com)
