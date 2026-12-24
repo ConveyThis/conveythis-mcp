@@ -93,6 +93,25 @@ claude mcp add --transport http conveythis https://mcp.conveythis.com/mcp \
 }
 ```
 
+### Cline
+
+MCP Servers > Configure (`cline_mcp_settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "conveythis": {
+      "type": "streamableHttp",
+      "url": "https://mcp.conveythis.com/mcp",
+      "headers": { "Authorization": "Bearer ct_mcp_YOUR_KEY" },
+      "disabled": false
+    }
+  }
+}
+```
+
+AI agents can follow [llms-install.md](llms-install.md) to set this up.
+
 ### MCP Inspector
 
 ```bash
