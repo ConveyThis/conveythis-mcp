@@ -1,5 +1,7 @@
 # Installing the ConveyThis MCP server (for AI agents such as Cline)
 
+> Claude (web, desktop and phone) and ChatGPT users do not need a key. Follow the "Claude and ChatGPT: press Connect" section of the [README](README.md) instead. The steps below are for developer tools.
+
 This is a hosted (remote) MCP server. Do not clone, build or run anything locally.
 
 ## 1. Ask the user for an API key

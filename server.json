@@ -3,7 +3,7 @@
   "name": "com.conveythis/mcp",
   "title": "ConveyThis",
   "description": "Website translation data for AI agents: projects, progress, glossary, rules, opt-in edits.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "websiteUrl": "https://www.conveythis.com/mcp/connect",
   "repository": {
     "url": "https://github.com/ConveyThis/conveythis-mcp",
@@ -28,8 +28,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer followed by your ConveyThis MCP key (ct_mcp_...), created under MCP / AI Agents in the dashboard. Keys are read-only unless you grant write scopes.",
-          "isRequired": true,
+          "description": "Optional. Apps that support OAuth sign in with Connect and need no header. Otherwise: Bearer followed by your ConveyThis MCP key (ct_mcp_...), created under MCP / AI Agents in the dashboard.",
+          "isRequired": false,
           "isSecret": true
         }
       ]
