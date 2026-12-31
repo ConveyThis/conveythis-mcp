@@ -6,7 +6,7 @@
 
 <p align="center">
   Let your AI agent read and manage your <a href="https://www.conveythis.com">ConveyThis</a> website translations.<br />
-  Works with Claude Code, Cursor, VS Code, Cline, Windsurf and any MCP client that supports Streamable HTTP.
+  Works with Claude Code, Cursor, VS Code, Cline, Codex and any MCP client that supports Streamable HTTP.
 </p>
 
 <p align="center">
@@ -112,6 +112,27 @@ MCP Servers > Configure (`cline_mcp_settings.json`):
 
 AI agents can follow [llms-install.md](llms-install.md) to set this up.
 
+### Codex
+
+Codex (the CLI, the IDE extension and the ChatGPT desktop app) reads `~/.codex/config.toml`, or a project's
+`.codex/config.toml` in a trusted project. Codex takes the key from an environment variable, so the file holds no key.
+
+Set the variable in your terminal before you start Codex:
+
+```bash
+export CONVEYTHIS_MCP_KEY="ct_mcp_YOUR_KEY"
+```
+
+Then add this to the config file:
+
+```toml
+[mcp_servers.conveythis]
+url = "https://mcp.conveythis.com/mcp"
+bearer_token_env_var = "CONVEYTHIS_MCP_KEY"
+```
+
+Run `codex mcp list` to check that `conveythis` is there.
+
 ### MCP Inspector
 
 ```bash
@@ -130,7 +151,7 @@ give it the URL and the `Authorization` header.
 
 `project_id` is a ConveyThis domain ID. Call `list_projects` first to find yours.
 
-### Read (every key)
+### Read (the six read scopes, ticked by default)
 
 | Tool | What it does |
 |---|---|
@@ -164,13 +185,22 @@ site, exactly like an edit in the dashboard.
 
 ## Scopes
 
-Every key gets all six read scopes: `mcp:projects:read`, `mcp:stats:read`, `mcp:translations:read`,
-`mcp:glossary:read`, `mcp:rules:read`, `mcp:billing:read`.
+Every key gets the six read scopes by default: `mcp:projects:read`, `mcp:stats:read`, `mcp:translations:read`,
+`mcp:glossary:read`, `mcp:rules:read`, `mcp:billing:read`. You can untick any of them when you create the key.
 
 Write scopes are off by default: `mcp:translations:write`, `mcp:glossary:write`, `mcp:rules:write`.
 Tick them only on a key you want an agent to change things with.
 
 **No key can change your plan or billing.**
+
+## Limits
+
+- Read calls: 60 a minute per key, and 300 a minute per account.
+- Edits: 120 edited items a minute per key, and 300 a minute per account.
+
+A request over the limit is refused with a message that says how long to wait.
+
+Claude on the web, Claude Desktop connectors and ChatGPT cannot use a key today.
 
 ## Security
 
