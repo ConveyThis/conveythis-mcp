@@ -5,8 +5,8 @@
 <h1 align="center">ConveyThis MCP server</h1>
 
 <p align="center">
-  Let your AI agent read and manage your <a href="https://www.conveythis.com">ConveyThis</a> website translations.<br />
-  Works with Claude Code, Cursor, VS Code, Cline, Codex and any MCP client that supports Streamable HTTP.
+  Let Claude, ChatGPT or your own AI agent read and manage your <a href="https://www.conveythis.com">ConveyThis</a> website translations.<br />
+  Works with Claude, ChatGPT, Claude Code, Cursor, VS Code, Cline, Codex and any MCP client that supports Streamable HTTP.
 </p>
 
 <p align="center">
@@ -18,13 +18,13 @@
 ---
 
 This is a **hosted** MCP server. There is nothing to install or run: point your client at the endpoint
-below and authenticate with your own API key.
+below and sign in with **Connect** (Claude and ChatGPT) or authenticate with your own API key.
 
 | | |
 |---|---|
 | Endpoint | `https://mcp.conveythis.com/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | `Authorization: Bearer ct_mcp_…` |
+| Authentication | **"Connect" sign-in (OAuth)** for Claude and ChatGPT, or `Authorization: Bearer ct_mcp_…` |
 | Registry name | `com.conveythis/mcp` ([MCP Registry](https://registry.modelcontextprotocol.io)) |
 
 ## What you can ask
@@ -37,7 +37,49 @@ Once connected, ask in plain language:
 - "Which pages are excluded from translation on my store?"
 - "How many words have I used on my plan this month?"
 
+## Claude and ChatGPT: press Connect
+
+Claude and ChatGPT sign in with your ConveyThis account. You do not need an API key for them.
+
+**Claude (web, desktop or phone)**
+
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), click **+**, then **Add custom connector**.
+2. Paste `https://mcp.conveythis.com/mcp` as the address and name it `ConveyThis`. Click **Add**.
+3. Click **Connect**. Sign in to your ConveyThis dashboard, choose what the app may do, and click **Approve**.
+
+Claude Team and Enterprise: an owner adds the connector first under Organization settings, Connectors, Add, Custom, Web.
+Then each member connects their own ConveyThis account. The free Claude plan allows one custom connector.
+Once it is added on the web, the connector is also there in Claude Desktop and the Claude phone apps.
+
+**ChatGPT**
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins), click the plus button, then **Add custom MCP server**.
+2. Name it `ConveyThis`, paste `https://mcp.conveythis.com/mcp` as the Server URL, and choose **OAuth**. If ChatGPT asks how it identifies itself, choose **CIMD**. Click **Create as a plugin**.
+3. Sign in to ConveyThis, choose what the app may do, and click **Approve**.
+4. In a chat, type @ and choose ConveyThis. Menu names in ChatGPT can differ by plan, and a workspace admin may need to allow custom servers.
+
+**What the approval page asks**
+
+The app can always read your websites, statistics, translations, glossary, rules and plan status.
+Three boxes stay off unless you tick them:
+
+- **Edit translations**
+- **Edit the glossary** (matching translations are translated again)
+- **Edit exclusion rules and the page whitelist**
+
+No app can add or remove a website, change your plan or touch billing.
+
+**Disconnect, or change what an app may do**
+
+- Go to [app.conveythis.com/mcp-keys](https://app.conveythis.com/mcp-keys/), open **Connected apps**, and click **Disconnect**. It stops within a minute.
+- To change what an app may do, disconnect it, then connect again and tick other boxes.
+- A connection ends by itself after 90 days without use.
+
+Steps 1 and 2 below (the API key) are for developer tools such as Claude Code, Cursor and Codex. Claude and ChatGPT users can skip them.
+
 ## 1. Create an API key
+
+*For developer tools only (see the section above for Claude and ChatGPT).*
 
 Open your ConveyThis dashboard, go to **MCP / AI Agents** ([app.conveythis.com/mcp-keys](https://app.conveythis.com/mcp-keys/))
 and create a key. It looks like `ct_mcp_…` and is shown once, so copy it before closing the dialog.
@@ -46,6 +88,8 @@ A key is **read-only** unless you tick a write scope when you create it. You can
 revocation takes effect immediately.
 
 ## 2. Add the server to your client
+
+*For developer tools only.*
 
 ### Claude Code
 
@@ -167,7 +211,7 @@ give it the URL and the `Authorization` header.
 | `get_translation_rules` | Excluded pages and blocks, and the page whitelist |
 | `get_billing_status` | Plan, word usage and billing status (read-only) |
 
-### Write (only on keys with a write scope)
+### Write (only on keys with a write scope, or connections where you ticked the box)
 
 | Tool | Scope | What it does |
 |---|---|---|
@@ -195,20 +239,19 @@ Tick them only on a key you want an agent to change things with.
 
 ## Limits
 
-- Read calls: 60 a minute per key, and 300 a minute per account.
-- Edits: 120 edited items a minute per key, and 300 a minute per account.
+- Read calls: 60 a minute per key or connection, and 300 a minute per account.
+- Edits: 120 edited items a minute per key or connection, and 300 a minute per account.
 
 A request over the limit is refused with a message that says how long to wait.
 
-Claude on the web, Claude Desktop connectors and ChatGPT cannot use a key today.
-
 ## Security
 
-- Your account comes from the key, never from what the agent sends. A project that is not yours is reported
+- Your account comes from the key or the sign-in, never from what the agent sends. A project that is not yours is reported
   as not found.
 - Text returned from your translations and glossary is website content. The server marks it as untrusted
   data so clients do not treat it as instructions.
-- Requests are rate-limited per key. A limited request tells the client how long to wait.
+- Requests are rate-limited per key or connection. A limited request tells the client how long to wait.
+- Every new connection sends an email to your account, with a link to disconnect if it was not you.
 - Lost a key or think it leaked? Revoke it on the [MCP / AI Agents](https://app.conveythis.com/mcp-keys/) page
   and create a new one.
 
