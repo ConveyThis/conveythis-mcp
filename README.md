@@ -136,9 +136,11 @@ give it the URL and the `Authorization` header.
 |---|---|
 | `list_projects` | Lists the websites (projects) on your account |
 | `get_project` | Details of one project |
-| `get_translation_stats` | Translated words, page views and the date of the snapshot |
+| `get_translation_stats` | Live totals: translated words, pages and page views, for the project and per language |
+| `list_pages` | The translated pages with their words, views and last change |
 | `get_translation_quality` | Finds untranslated segments, wrong-script translations and empty caches |
-| `search_translations` | Lists, filters or searches translated strings in a project |
+| `search_translations` | Finds translated strings on the pages of a project |
+| `export_translations` | Downloads one language of a project: each sentence once, up to 500 per call, with filters for type, text and changed since |
 | `get_translation` | One translated segment with its source text |
 | `get_glossary_terms` | Glossary terms and their approved translations |
 | `get_translation_rules` | Excluded pages and blocks, and the page whitelist |
@@ -149,8 +151,8 @@ give it the URL and the `Authorization` header.
 | Tool | Scope | What it does |
 |---|---|---|
 | `edit_translations` | `mcp:translations:write` | Edits translations, or puts a segment back to machine translation |
-| `add_glossary_terms` | `mcp:glossary:write` | Adds glossary terms; affected segments are retranslated |
-| `update_glossary_terms` | `mcp:glossary:write` | Changes existing glossary terms |
+| `add_glossary_terms` | `mcp:glossary:write` | Adds glossary terms; affected segments are retranslated. A term that overlaps an existing one is refused |
+| `update_glossary_terms` | `mcp:glossary:write` | Changes existing glossary terms; affected segments are retranslated |
 | `delete_glossary_terms` | `mcp:glossary:write` | Deletes glossary terms; affected segments are retranslated |
 | `add_translation_rules` | `mcp:rules:write` | Excludes pages or blocks from translation |
 | `delete_translation_rules` | `mcp:rules:write` | Removes exclusion rules |
