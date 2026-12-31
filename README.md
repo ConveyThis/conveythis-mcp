@@ -151,7 +151,7 @@ give it the URL and the `Authorization` header.
 
 `project_id` is a ConveyThis domain ID. Call `list_projects` first to find yours.
 
-### Read (every key)
+### Read (the six read scopes, ticked by default)
 
 | Tool | What it does |
 |---|---|
@@ -185,13 +185,22 @@ site, exactly like an edit in the dashboard.
 
 ## Scopes
 
-Every key gets all six read scopes: `mcp:projects:read`, `mcp:stats:read`, `mcp:translations:read`,
-`mcp:glossary:read`, `mcp:rules:read`, `mcp:billing:read`.
+Every key gets the six read scopes by default: `mcp:projects:read`, `mcp:stats:read`, `mcp:translations:read`,
+`mcp:glossary:read`, `mcp:rules:read`, `mcp:billing:read`. You can untick any of them when you create the key.
 
 Write scopes are off by default: `mcp:translations:write`, `mcp:glossary:write`, `mcp:rules:write`.
 Tick them only on a key you want an agent to change things with.
 
 **No key can change your plan or billing.**
+
+## Limits
+
+- Read calls: 60 a minute per key, and 300 a minute per account.
+- Edits: 120 edited items a minute per key, and 300 a minute per account.
+
+A request over the limit is refused with a message that says how long to wait.
+
+Claude on the web, Claude Desktop connectors and ChatGPT cannot use a key today.
 
 ## Security
 
