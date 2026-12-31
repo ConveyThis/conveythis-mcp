@@ -6,7 +6,7 @@
 
 <p align="center">
   Let your AI agent read and manage your <a href="https://www.conveythis.com">ConveyThis</a> website translations.<br />
-  Works with Claude Code, Cursor, VS Code, Cline, Windsurf and any MCP client that supports Streamable HTTP.
+  Works with Claude Code, Cursor, VS Code, Cline, Codex and any MCP client that supports Streamable HTTP.
 </p>
 
 <p align="center">
