@@ -112,6 +112,27 @@ MCP Servers > Configure (`cline_mcp_settings.json`):
 
 AI agents can follow [llms-install.md](llms-install.md) to set this up.
 
+### Codex
+
+Codex (the CLI, the IDE extension and the ChatGPT desktop app) reads `~/.codex/config.toml`, or a project's
+`.codex/config.toml` in a trusted project. Codex takes the key from an environment variable, so the file holds no key.
+
+Set the variable in your terminal before you start Codex:
+
+```bash
+export CONVEYTHIS_MCP_KEY="ct_mcp_YOUR_KEY"
+```
+
+Then add this to the config file:
+
+```toml
+[mcp_servers.conveythis]
+url = "https://mcp.conveythis.com/mcp"
+bearer_token_env_var = "CONVEYTHIS_MCP_KEY"
+```
+
+Run `codex mcp list` to check that `conveythis` is there.
+
 ### MCP Inspector
 
 ```bash
