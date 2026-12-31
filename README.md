@@ -246,7 +246,7 @@ A request over the limit is refused with a message that says how long to wait.
 
 ## Security
 
-- Your account comes from the key, never from what the agent sends. A project that is not yours is reported
+- Your account comes from the key or the sign-in, never from what the agent sends. A project that is not yours is reported
   as not found.
 - Text returned from your translations and glossary is website content. The server marks it as untrusted
   data so clients do not treat it as instructions.
